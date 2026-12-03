@@ -135,7 +135,7 @@ function App() {
 
           <div className="social-links">
             <a
-              href="https://github.com/YOUR_USERNAME"
+              href="https://github.com/pandeyutkarsh092"
               target="_blank"
               rel="noreferrer"
             >
