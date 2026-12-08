@@ -66,6 +66,30 @@ const projects = [
   },
 ];
 
+const aboutSkills = [
+  {
+    number: "01",
+    title: "Frontend Development",
+    description:
+      "Creating responsive, accessible and user-friendly interfaces using React, JavaScript, HTML and CSS.",
+    technologies: ["React", "JavaScript", "HTML", "CSS"],
+  },
+  {
+    number: "02",
+    title: "Backend Development",
+    description:
+      "Building server-side functionality and APIs using Node.js and Express.",
+    technologies: ["Node.js", "Express", "REST APIs"],
+  },
+  {
+    number: "03",
+    title: "Database Management",
+    description:
+      "Working with MongoDB to organise, store and manage application data.",
+    technologies: ["MongoDB", "Database Design"],
+  },
+];
+
 function App() {
   const [menuOpen, setMenuOpen] = useState(false);
 
@@ -352,34 +376,116 @@ function App() {
           </div>
         </section>
 
-        {/* ABOUT SECTION */}
+        {/* PROFESSIONAL ABOUT SECTION */}
         <section className="section-padding about-section" id="about">
-          <div className="container about-grid">
+          <div className="container">
 
-            <div>
-              <p className="eyebrow">A LITTLE ABOUT ME</p>
+            <div className="about-heading">
+              <div>
+                <p className="eyebrow">GET TO KNOW ME</p>
 
-              <h2>
-                Good websites start with <span>good thinking.</span>
-              </h2>
+                <h2>
+                  Building with purpose.
+                  <br />
+                  <span>Developing with passion.</span>
+                </h2>
+              </div>
+
+              <div className="about-heading-number">
+                ABOUT / 001
+              </div>
             </div>
 
-            <div className="about-copy">
-              <p>
-                I'm Utkarsh, a Full Stack Web Developer based in India.
-                I work with React, JavaScript, Node.js, Express and
-                MongoDB to build responsive websites and web applications.
-              </p>
+            <div className="about-grid">
 
-              <p>
-                My approach is simple: understand the goal, plan the
-                experience, build carefully and keep improving through
-                feedback.
-              </p>
+              {/* LEFT SIDE */}
+              <div className="about-main">
+                <p className="about-intro">
+                  I'm a Full Stack Web Developer based in India,
+                  focused on creating modern, responsive and
+                  user-friendly digital experiences.
+                </p>
 
-              <a className="text-link" href="#contact">
-                Tell me about your idea <span>↗</span>
-              </a>
+                <p>
+                  I work with React, JavaScript, HTML and CSS to
+                  build engaging frontend experiences. On the
+                  backend, I use Node.js, Express and MongoDB
+                  to develop application functionality and
+                  manage data.
+                </p>
+
+                <p>
+                  I enjoy taking an idea, understanding the
+                  problem behind it and turning it into a
+                  practical web solution. I believe good
+                  development is about more than writing code:
+                  it's about making technology useful for people.
+                </p>
+
+                <p>
+                  I'm continuously learning, improving my skills
+                  and working on projects that help me become a
+                  better developer.
+                </p>
+
+                <a className="button button-primary about-button" href="#contact">
+                  Let's Work Together <span>↗</span>
+                </a>
+              </div>
+
+              {/* RIGHT SIDE - SKILL CARDS */}
+              <div className="about-skills">
+                {aboutSkills.map((skill) => (
+                  <article
+                    className="about-skill-card"
+                    key={skill.number}
+                  >
+                    <div className="about-skill-top">
+                      <span>{skill.number}</span>
+                      <span className="about-skill-icon">↗</span>
+                    </div>
+
+                    <h3>{skill.title}</h3>
+
+                    <p>{skill.description}</p>
+
+                    <div className="tag-list">
+                      {skill.technologies.map((technology) => (
+                        <span key={technology}>{technology}</span>
+                      ))}
+                    </div>
+                  </article>
+                ))}
+              </div>
+
+            </div>
+
+            {/* DEVELOPMENT APPROACH */}
+            <div className="about-bottom">
+              <div>
+                <span className="eyebrow">MY APPROACH</span>
+                <h3>Simple process. Thoughtful results.</h3>
+              </div>
+
+              <div className="approach-items">
+                <div>
+                  <span>01</span>
+                  <strong>Understand</strong>
+                  <p>Learn about the idea and its goals.</p>
+                </div>
+
+                <div>
+                  <span>02</span>
+                  <strong>Build</strong>
+                  <p>Turn the requirements into a working solution.</p>
+                </div>
+
+                <div>
+                  <span>03</span>
+                  <strong>Improve</strong>
+                  <p>Refine the experience through testing and feedback.</p>
+                </div>
+              </div>
             </div>
 
           </div>
