@@ -31,6 +31,13 @@ const services = [
       "Modern personal portfolios that help professionals, creators and developers showcase their work online.",
     tags: ["React", "JavaScript", "Modern UI"],
   },
+  {
+    number: "05",
+    title: "Website Redesign",
+    description:
+      "Refreshing outdated websites with modern layouts, improved usability and responsive experiences that help businesses make a stronger impression.",
+    tags: ["UI/UX", "Responsive Design", "React"],
+  },
 ];
 
 const projects = [
@@ -160,9 +167,11 @@ function App() {
               </h1>
 
               <p className="hero-description">
-                I build modern websites and custom web applications
-                for businesses, startups and individuals. Thoughtful
-                design, useful functionality and technology that works.
+                I design and develop modern websites and full-stack
+                applications that help businesses build credibility,
+                connect with customers and grow online. From business
+                websites to e-commerce platforms, I turn ideas into
+                practical digital experiences.
               </p>
 
               <div className="hero-actions">
