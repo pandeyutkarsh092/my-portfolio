@@ -1,0 +1,119 @@
+/* Demo ideas section. Same dark + gold system as Projects.css. */
+.di {
+  --di-bg: #101010;
+  --di-surface: #1a1916;
+  --di-line: rgba(201, 166, 101, 0.2);
+  --di-gold: #c9a665;
+  --di-text: #f1ece2;
+  --di-muted: #b9b2a4;
+  --di-display: "Playfair Display", Georgia, "Times New Roman", serif;
+  --di-body: "DM Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --di-mono: "DM Mono", ui-monospace, Menlo, Consolas, monospace;
+
+  background: var(--di-bg);
+  color: var(--di-text);
+  font-family: var(--di-body);
+  padding: clamp(64px, 10vw, 120px) 20px;
+  border-top: 1px solid var(--di-line);
+}
+.di-inner { max-width: 1160px; margin: 0 auto; }
+
+.di-head { max-width: 720px; margin-bottom: 36px; }
+.di-badge {
+  display: inline-block;
+  font-family: var(--di-mono);
+  font-size: 0.8rem;
+  color: #17140e;
+  background: var(--di-gold);
+  padding: 5px 12px;
+  margin: 0 0 18px;
+}
+.di-heading {
+  font-family: var(--di-display);
+  font-weight: 500;
+  font-size: clamp(2rem, 4.6vw, 3.3rem);
+  line-height: 1.1;
+  margin: 0 0 16px;
+}
+.di-heading span { color: var(--di-gold); font-style: italic; }
+.di-lede { color: var(--di-muted); font-size: 1.05rem; line-height: 1.7; margin: 0; }
+
+/* ---------- search + filters ---------- */
+.di-tools { display: grid; gap: 16px; margin-bottom: 18px; }
+.di-sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
+.di-search input {
+  width: 100%;
+  max-width: 520px;
+  font: 400 1rem var(--di-body);
+  color: var(--di-text);
+  background: var(--di-surface);
+  border: 1px solid var(--di-line);
+  padding: 14px 16px;
+}
+.di-search input::placeholder { color: #8a8478; }
+.di-search input:focus { outline: 2px solid var(--di-gold); outline-offset: 2px; }
+
+.di-chips { display: flex; flex-wrap: wrap; gap: 8px; }
+.di-chip {
+  font: 500 0.85rem var(--di-body);
+  color: var(--di-muted);
+  background: transparent;
+  border: 1px solid var(--di-line);
+  padding: 8px 14px;
+  cursor: pointer;
+  transition: color 0.2s ease, border-color 0.2s ease, background 0.2s ease;
+}
+.di-chip:hover { color: var(--di-text); border-color: var(--di-gold); }
+.di-chip.is-active { color: #17140e; background: var(--di-gold); border-color: var(--di-gold); }
+.di-chip:focus-visible,
+.di-card:focus-visible,
+.di-btn:focus-visible { outline: 2px solid var(--di-text); outline-offset: 3px; }
+
+.di-count { font-family: var(--di-mono); font-size: 0.78rem; color: var(--di-muted); margin: 0 0 18px; }
+
+/* ---------- idea cards ---------- */
+.di-grid {
+  list-style: none; padding: 0; margin: 0;
+  display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px;
+}
+.di-card {
+  display: flex; flex-direction: column; gap: 8px; height: 100%;
+  background: var(--di-surface);
+  border: 1px solid var(--di-line);
+  padding: 20px;
+  color: inherit; text-decoration: none;
+  transition: border-color 0.2s ease, transform 0.2s ease;
+}
+.di-card:hover { border-color: var(--di-gold); transform: translateY(-2px); }
+.di-card__cat { font-family: var(--di-mono); font-size: 0.72rem; color: var(--di-gold); }
+.di-card__name { font-family: var(--di-display); font-size: 1.18rem; line-height: 1.3; flex: 1; }
+.di-card__go { font-size: 0.85rem; color: var(--di-muted); transition: color 0.2s ease; }
+.di-card:hover .di-card__go { color: var(--di-gold); }
+
+/* ---------- buttons / empty ---------- */
+.di-more { margin-top: 28px; text-align: center; }
+.di-btn {
+  display: inline-flex; align-items: center;
+  font: 600 0.92rem var(--di-body);
+  color: var(--di-text); background: transparent;
+  border: 1px solid var(--di-gold);
+  padding: 12px 22px; cursor: pointer; text-decoration: none;
+  transition: background 0.2s ease;
+}
+.di-btn:hover { background: rgba(201, 166, 101, 0.14); }
+.di-btn--gold { background: var(--di-gold); color: #17140e; }
+.di-btn--gold:hover { background: #d8b878; }
+.di-empty { border: 1px dashed var(--di-line); padding: 32px; text-align: center; }
+.di-empty p { color: var(--di-muted); margin: 0 0 18px; }
+
+/* ---------- responsive + reduced motion ---------- */
+@media (max-width: 900px) { .di-grid { grid-template-columns: repeat(2, 1fr); } }
+@media (max-width: 560px) {
+  .di-grid { grid-template-columns: 1fr; }
+  .di-chips { flex-wrap: nowrap; overflow-x: auto; padding-bottom: 6px; }
+  .di-chip { white-space: nowrap; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .di-card, .di-chip, .di-btn { transition: none; }
+  .di-card:hover { transform: none; }
+}
