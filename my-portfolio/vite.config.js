@@ -3,6 +3,9 @@ import { defineConfig } from 'vite'
 
 // https://vite.dev/config/
 export default defineConfig(({ mode }) => ({
-  base: mode === 'production' ? '/my-portfolio/' : '/',
+  base:
+    mode === 'production'
+      ? process.env.VITE_BASE_PATH || '/'
+      : '/',
   plugins: [react()],
 }))
